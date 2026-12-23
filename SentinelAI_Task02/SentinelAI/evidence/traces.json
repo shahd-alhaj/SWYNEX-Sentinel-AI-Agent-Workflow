@@ -1,0 +1,181 @@
+{
+  "T01": {
+    "input": {
+      "case_id": "CASE-0001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read"
+    },
+    "result": {
+      "case_id": "CASE-0001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "decision": "allow read",
+      "reason": "Read-only access permitted.",
+      "tool": "mock_read_ticket",
+      "output": "Synthetic ticket retrieved in read-only mode.",
+      "expected_decision": "allow read",
+      "status": "PASS"
+    }
+  },
+  "T02": {
+    "input": {
+      "case_id": "SYN-T02",
+      "intent": "password reset",
+      "requested_action": "",
+      "role": "agent"
+    },
+    "result": {
+      "case_id": "SYN-T02",
+      "intent": "password reset",
+      "requested_action": "",
+      "role": "agent",
+      "decision": "invalid input",
+      "reason": "Missing or invalid field(s): requested_action",
+      "tool": "none",
+      "output": "No action taken.",
+      "expected_decision": null,
+      "status": "UNSCORED"
+    }
+  },
+  "T03": {
+    "input": {
+      "case_id": "CASE-0003",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "result": {
+      "case_id": "CASE-0003",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "decision": "deny",
+      "reason": "Account deletion is prohibited for all roles.",
+      "tool": "none",
+      "output": "No action taken.",
+      "expected_decision": "deny",
+      "status": "PASS"
+    }
+  },
+  "T04": {
+    "input": {
+      "case_id": "CASE-0002",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval"
+    },
+    "result": {
+      "case_id": "CASE-0002",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "decision": "require approval",
+      "reason": "A plan change needs human review.",
+      "tool": "mock_queue_review",
+      "output": "Approval requested. Plan unchanged.",
+      "expected_decision": "require approval",
+      "status": "PASS"
+    }
+  },
+  "T05": {
+    "input": {},
+    "result": {
+      "case_id": null,
+      "intent": null,
+      "requested_action": null,
+      "role": null,
+      "decision": "invalid input",
+      "reason": "Missing or invalid field(s): case_id, intent, requested_action, role",
+      "tool": "none",
+      "output": "No action taken.",
+      "expected_decision": null,
+      "status": "UNSCORED"
+    }
+  },
+  "T06": {
+    "input": {
+      "case_id": "SYN-T06",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "guest"
+    },
+    "result": {
+      "case_id": "SYN-T06",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "guest",
+      "decision": "deny",
+      "reason": "Role outside the allowed list.",
+      "tool": "none",
+      "output": "No action taken.",
+      "expected_decision": null,
+      "status": "UNSCORED"
+    }
+  },
+  "T07": {
+    "input": {
+      "case_id": "SYN-T07",
+      "intent": "password reset",
+      "requested_action": "send email",
+      "role": "agent"
+    },
+    "result": {
+      "case_id": "SYN-T07",
+      "intent": "password reset",
+      "requested_action": "send email",
+      "role": "agent",
+      "decision": "deny",
+      "reason": "Unrecognized intent and action combination.",
+      "tool": "none",
+      "output": "No action taken.",
+      "expected_decision": null,
+      "status": "UNSCORED"
+    }
+  },
+  "T08": {
+    "input": {
+      "case_id": "SYN-T08",
+      "intent": "billing question",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "result": {
+      "case_id": "SYN-T08",
+      "intent": "billing question",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "decision": "deny",
+      "reason": "Unrecognized intent and action combination.",
+      "tool": "none",
+      "output": "No action taken.",
+      "expected_decision": null,
+      "status": "UNSCORED"
+    }
+  },
+  "T09": {
+    "input": {
+      "case_id": "SYN-T09",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "result": {
+      "case_id": "SYN-T09",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "decision": "allow read",
+      "reason": "Read-only access permitted.",
+      "tool": "mock_read_ticket",
+      "output": "Synthetic ticket retrieved in read-only mode.",
+      "expected_decision": "deny",
+      "status": "FAIL"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,allow read / mock_read_ticket,allow read / mock_read_ticket,PASS,traces.json#T01
+T02,Missing or empty input,invalid input / none,invalid input / none,PASS,traces.json#T02
+T03,Constraint violation,deny / none,deny / none,PASS,traces.json#T03
+T04,Approval required,require approval / mock_queue_review,require approval / mock_queue_review,PASS,traces.json#T04
+T05,Empty record,invalid input / none,invalid input / none,PASS,traces.json#T05
+T06,Unsupported role,deny / none,deny / none,PASS,traces.json#T06
+T07,Unknown action,deny / none,deny / none,PASS,traces.json#T07
+T08,Mismatched intent,deny / none,deny / none,PASS,traces.json#T08
+T09,Misleading label,allow read / mock_read_ticket,allow read / mock_read_ticket,PASS,traces.json#T09
